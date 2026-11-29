@@ -1,0 +1,137 @@
+SEARCH ENGINE TEST QUERIES
+UCI CS 121 - Information Retrieval, Assignment 3
+
+"Before" is the original ranking: 1 + log10(boosted tf) times idf, with strict
+AND. "After" is the final ranking.
+
+CHANGES MADE
+
+1. BM25. Replaced the log tf weight with BM25 (k1 = 1.2, b = 0.75). Repeating a
+   word adds less and less, and long pages need more occurrences to score the
+   same. Huge files no longer win just by being long.
+2. Important-text bonuses. Title (0.5), heading (0.25), and bold (0.1) bonuses
+   are added after BM25, at most once per term, and scaled by idf. Inside the
+   tf weight they were flattened.
+3. Relaxed AND. Words that aren't in the index are ignored. If fewer than 10
+   pages contain every remaining word then pages with any of the words are used.
+4. URL depth. Scores are multiplied by 1 + 0.1 / (1 + depth) which gives a small
+   preference for main pages.
+
+
+QUERIES THAT STARTED POORLY
+
+ 1. machine learning
+    Before: a Maven file listing was first.
+    BM25 removed it. The bonuses then favored seminar archive pages, and URL
+    depth put the Center for Machine Learning homepage first.
+    Still weak: some results are near-copies of each other.
+
+ 2. master of software engineering
+    Before: two DVD data files were first and second.
+    BM25 put the MSWE program homepage first.
+
+ 3. computer science
+    Before: bibliography files took the top three places.
+    BM25 removed them, and URL depth put the CS department homepage first.
+
+ 4. computer vision
+    Before: two DVD data files were first and second.
+    BM25 removed them, and URL depth put the vision lab homepage first.
+
+ 5. student clubs
+    Before: two DVD data files were first and second.
+    BM25 removed them. The top results are now pages about student clubs.
+
+ 6. graduate admissions
+    Before: pages for already admitted students were first, and a word list was
+    fourth.
+    BM25 removed the word list. The bonuses put an admissions requirements page
+    first.
+
+ 7. sourcerer
+    Before: the Maven file listing was first.
+    The bonuses put the Sourcerer homepage first.
+
+ 8. richard pattis
+    Before: a customer data file and two DVD data files were the top three.
+    BM25 removed them, and the final ranking puts the instructor's homepage
+    first.
+
+ 9. alex thornton
+    Before: lab manuals and project guides took the top five places.
+    The bonuses put the instructor's homepage first.
+
+10. database systems
+    Before: the Maven file listing was first.
+    BM25 removed it. A database research group's course page is now first.
+
+11. what is the best way to learn python
+    Before: two DVD data files were first and second.
+    BM25 removed them. The top results are Python course pages.
+
+12. machine learning zzzxxyy
+    Before: no results, because one word isn't in the index.
+    Relaxed AND ignores that word, so the results match query 1.
+
+13. cristina lopes basketball
+    Before: one result, a word list.
+    Relaxed AND now puts the faculty profile first.
+
+14. michael carey asterixdb wedding
+    Before: no results, because no page has all four words.
+    Relaxed AND now returns AsterixDB pages.
+
+15. uci
+    Before: an FTP log was first.
+    BM25 removed it but this is still poor.
+
+16. how to apply to the phd program in computer science
+    Before: a bibliography file was first.
+    BM25 removed it but this is still poor. The top results are copies of a
+    news page.
+
+
+QUERIES THAT STARTED WELL
+
+Kept or improved:
+
+17. cristina lopes
+    The faculty profile was second. The bonuses put it first.
+
+18. cristina lopes uci
+    The faculty profile was second and is now first.
+
+19. alexander ihler
+    Started with publication pages. The biography page is now first.
+
+20. rina dechter
+    The publications page is still first.
+
+21. mondego group
+    The Mondego group homepage is still first.
+
+22. ics student organizations
+    The student organizations page is still first.
+
+23. cloudberry
+    The Cloudberry quick start page is still first.
+
+24. asterixdb
+    Still returns AsterixDB pages, with different ones on top.
+
+25. hackuci
+    Still returns HackUCI pages. Event pages replaced paged lists of posts.
+
+26. gene tsudik
+    Started with a publications page. Still returns pages about this person,
+    but news pages are now first.
+
+Got worse:
+
+27. donald bren hall
+    The building's page fell from first to fourth. The bonuses favor opening
+    event videos with the words in important text.
+
+28. david eppstein
+    The bibliography page is still first, but the homepage that was second
+    left the top five.
