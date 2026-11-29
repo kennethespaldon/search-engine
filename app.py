@@ -12,19 +12,23 @@ def home():
 
 @app.get("/api/search")
 def api_search():
+    # Get query from frontend
     query = request.args.get("q", "").strip()
 
+    # Return an empty result if no query
     if not query:
         return jsonify(query = "", results=[], count = 0, elapsed_ms = 0.0)
 
     start = perf_counter()
 
     try:
+        # Search the query and get the top 10 results
         hits = engine.search(query, k = 10)
     except Exception: 
         app.logger.exception("Search failed")
         return jsonify(error = "Search failed. Check the server termnal. "), 500
 
+    # Get the search execution time in ms   
     elapsed_ms = round((perf_counter() - start) * 1000, 2)
     results = [{
         "url" : url, 
